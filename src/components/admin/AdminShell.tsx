@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  BookOpen, Bot, Briefcase, Cpu, ExternalLink, FileText, FolderKanban, GraduationCap, HelpCircle, Home, Inbox, KeyRound,
+  BookOpen, Bot, Images, Briefcase, Cpu, ExternalLink, FileText, FolderKanban, GraduationCap, HelpCircle, Home, Inbox, KeyRound,
   LayoutDashboard, LogOut, Map, Menu, MessageSquareQuote, Settings2, ShieldCheck, Sparkles, User, Wrench, X,
 } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -19,6 +19,7 @@ const NAV: { group: string; items: { href: string; label: string; icon: typeof H
     items: [
       { href: "/admin/settings/hero", label: "Hero banner", icon: Sparkles },
       { href: "/admin/settings/about", label: "About me", icon: User },
+      { href: "/admin/about", label: "About story media", icon: Images },
       { href: "/admin/c/experiences", label: "Experience", icon: Briefcase },
       { href: "/admin/c/education", label: "Education", icon: GraduationCap },
       { href: "/admin/c/journey", label: "Learning journey", icon: Map },

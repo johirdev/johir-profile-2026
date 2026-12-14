@@ -14,6 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     // Image entries let Google Images associate the portrait with the name on this page.
     { url: SITE_URL, lastModified: new Date(), changeFrequency: "weekly", priority: 1, images: [PORTRAIT_SQUARE, PORTRAIT_FULL, OG_IMAGE] },
+    { url: `${SITE_URL}/projects`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/blog`, changeFrequency: "weekly", priority: 0.8 },
     ...projects.map((p) => ({
       url: `${SITE_URL}/projects/${p.slug}`,

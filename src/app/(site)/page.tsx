@@ -1,19 +1,16 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import type {
   AiTool, BlogPost, Education, Experience, Faq as FaqItem, Milestone, Project, Resume, Review, Service, StackGroup, Reason,
 } from "@/content/schema";
-import About from "@/components/site/About";
-import BlogCard from "@/components/site/BlogCard";
+import AboutSection from "@/components/site/about/AboutSection";
+import BlogShowcase from "@/components/site/blog/BlogShowcase";
 import Contact from "@/components/site/Contact";
 import Faq from "@/components/site/Faq";
 import Hero from "@/components/site/Hero";
-import Projects from "@/components/site/Projects";
+import ProjectsShowcase from "@/components/site/projects/ProjectsShowcase";
 import ResumeSection from "@/components/site/ResumeSection";
 import Reviews from "@/components/site/Reviews";
 import StackPipeline from "@/components/site/StackPipeline";
 import WhyChooseMe from "@/components/site/WhyChooseMe";
-import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { getSetting, listPublic } from "@/server/repo";
 
@@ -41,70 +38,33 @@ export default async function HomePage() {
     ]);
 
   const resume = resumes.find((r) => r.active) ?? resumes[0];
-  const latest = [...blogs].sort((a, b) => Number(b.featured) - Number(a.featured)).slice(0, 4);
+  // Featured first, then newest.
+  const latest = [...blogs].sort((a, b) => Number(b.featured) - Number(a.featured) || String(b.createdAt).localeCompare(String(a.createdAt)));
 
   return (
     <>
       <Hero hero={hero} site={site} resumeUrl={resume?.file} />
-      <About about={about} experiences={experiences} education={education} journey={journey} />
+      <AboutSection about={about} experiences={experiences} education={education} journey={journey} />
       <StackPipeline stack={stack} tools={tools} services={services} />
       <WhyChooseMe reasons={reasons} stack={stack} tools={tools} services={services} stats={hero.stats} />
 
-      <section id="work" className="py-12 sm:py-16">
-        <div className="shell">
-          <SectionHeading
-            index="04"
-            eyebrow="Selected work"
-            title="Products I've designed,"
-            accent="built and shipped."
-            intro="Real products for real users — each with the problem, the approach and the stack behind it."
-          />
-          <Projects projects={projects} />
-        </div>
-      </section>
+      <ProjectsShowcase projects={projects} />
 
       <ResumeSection resume={resume} experiences={experiences} />
 
       <section id="feedback" className="py-12 sm:py-16">
         <div className="shell">
-          <SectionHeading index="06" eyebrow="Client feedback" title="What people say" accent="after we ship." />
+          <SectionHeading title="What people say" accent="after we ship." />
           <Reviews reviews={reviews} />
         </div>
       </section>
 
-      {latest.length > 0 && (
-        <section id="blog" className="py-12 sm:py-16">
-          <div className="shell">
-            <SectionHeading
-              index="07"
-              eyebrow="Writing"
-              title="Notes from the"
-              accent="engineering desk."
-              intro="What I learn about AI, Next.js, Go and automation — written down so others can skip the hard parts."
-            />
-            <div className="grid gap-5 lg:grid-cols-3">
-              <Reveal className="lg:col-span-3">
-                <BlogCard post={latest[0]} large />
-              </Reveal>
-              {latest.slice(1).map((p, i) => (
-                <Reveal key={p._id} delay={i * 0.08}>
-                  <BlogCard post={p} />
-                </Reveal>
-              ))}
-            </div>
-            <div className="mt-10 flex justify-center">
-              <Link href="/blog" className="btn-ghost">
-                All articles <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </section>
-      )}
+      <BlogShowcase posts={latest} total={blogs.length} />
 
       {faqs.length > 0 && (
         <section id="faq" className="py-12 sm:py-16">
           <div className="shell">
-            <SectionHeading index="08" eyebrow="FAQ" title="Questions," accent="answered." />
+            <SectionHeading title="Questions," accent="answered." />
             <Faq faqs={faqs} />
           </div>
         </section>
@@ -112,7 +72,7 @@ export default async function HomePage() {
 
       <section id="contact" className="py-12 sm:py-16">
         <div className="shell">
-          <SectionHeading index="09" eyebrow="Contact" title="Let's build" accent="something great." />
+          <SectionHeading title="Let's build" accent="something great." />
           <Contact site={site} />
         </div>
       </section>

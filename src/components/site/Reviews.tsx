@@ -69,7 +69,7 @@ export default function Reviews({ reviews }: { reviews: Review[] }) {
           <div className="flex flex-col gap-6">
             <div className="panel flex items-center justify-between gap-4 p-6">
               <div>
-                <p className="text-5xl font-bold tracking-tight">{avg.toFixed(1)}</p>
+                <p className="text-4xl font-bold tracking-tight">{avg.toFixed(1)}</p>
                 <Stars value={avg} size="h-5 w-5" />
                 <p className="mt-1 text-sm text-muted">from {reviews.length} client review{reviews.length > 1 ? "s" : ""}</p>
               </div>
@@ -81,7 +81,7 @@ export default function Reviews({ reviews }: { reviews: Review[] }) {
               <figure className="panel relative flex-1 overflow-hidden p-7 sm:p-9">
                 <Quote className="absolute right-6 top-6 h-16 w-16 text-accent/15" />
                 <Stars value={featured.rating} size="h-5 w-5" />
-                <blockquote className="mt-5 text-pretty text-xl font-medium leading-relaxed sm:text-2xl">“{featured.quote}”</blockquote>
+                <blockquote className="mt-5 text-pretty text-lg font-medium leading-relaxed sm:text-xl">“{featured.quote}”</blockquote>
                 <figcaption className="mt-8 flex items-center gap-4">
                   <Avatar r={featured} size={52} />
                   <span>

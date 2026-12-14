@@ -8,7 +8,8 @@ export default function SectionHeading({
   align = "center",
   index,
 }: {
-  eyebrow: string;
+  /** Small label above the title (optional; the landing page omits it). */
+  eyebrow?: string;
   title: string;
   /** Trailing words rendered in the accent gradient */
   accent?: string;
@@ -19,14 +20,16 @@ export default function SectionHeading({
   const center = align === "center";
   return (
     <Reveal className={`mb-8 flex flex-col gap-3 sm:mb-12 ${center ? "items-center text-center" : "items-start"}`}>
-      <span className="eyebrow">
-        {index && <span className="text-accent-ink">{index}</span>}
-        {eyebrow}
-      </span>
-      <h2 className="max-w-3xl text-balance text-3xl font-bold leading-[1.08] tracking-tight sm:text-5xl">
+      {eyebrow && (
+        <span className="eyebrow">
+          {index && <span className="text-accent-ink">{index}</span>}
+          {eyebrow}
+        </span>
+      )}
+      <h2 className="max-w-3xl text-balance text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-[1.12] tracking-tight">
         {title} {accent && <span className="text-gradient">{accent}</span>}
       </h2>
-      {intro && <p className={`max-w-2xl text-pretty text-base text-soft sm:text-lg ${center ? "" : ""}`}>{intro}</p>}
+      {intro && <p className={`max-w-2xl text-pretty text-[15px] text-soft sm:text-base lg:text-[17px] ${center ? "" : ""}`}>{intro}</p>}
     </Reveal>
   );
 }

@@ -65,8 +65,6 @@ export default function StackPipeline({
       <div className="grid-bg pointer-events-none absolute inset-0 -z-10 opacity-60 [mask-image:linear-gradient(to_bottom,transparent,black_20%,black_80%,transparent)]" />
       <div className="shell">
         <SectionHeading
-          index="02"
-          eyebrow="Stack & services"
           title="The right stack, powered by AI,"
           accent="delivered as results."
           intro="My workflow runs like a pipeline: a modern, proven stack goes in, AI accelerates the engineering under my review, and production-ready software comes out."

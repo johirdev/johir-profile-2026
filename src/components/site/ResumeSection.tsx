@@ -9,7 +9,7 @@ export default function ResumeSection({ resume, experiences }: { resume?: Resume
   return (
     <section id="resume" className="relative py-12 sm:py-16">
       <div className="shell">
-        <SectionHeading index="05" eyebrow="Resume" title="Everything on one page," accent="ready to share." />
+        <SectionHeading title="Everything on one page," accent="ready to share." />
         <Reveal className="panel relative grid overflow-hidden lg:grid-cols-[1.1fr_0.9fr]">
           <div aria-hidden className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full bg-accent/15 blur-3xl" />
           <div className="relative flex flex-col gap-6 p-6 sm:p-10">

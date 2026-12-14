@@ -29,6 +29,10 @@ module.exports = {
         mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
       },
       maxWidth: { site: "1240px" },
+      screens: {
+        // Pinned scroll-story layout. Keep in sync with STORY_MQ in src/lib/gsap.ts.
+        story: { raw: "(min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)" },
+      },
       keyframes: {
         marquee: { to: { transform: "translate3d(-50%,0,0)" } },
         "spin-slow": { to: { transform: "rotate(360deg)" } },

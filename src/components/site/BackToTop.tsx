@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUp } from "lucide-react";
 import { useEffect, useState } from "react";
+import { getLenis } from "@/lib/gsap";
 
 /** Floating bottom-right button that appears after scrolling down and returns to the hero banner. */
 export default function BackToTop() {
@@ -17,6 +18,8 @@ export default function BackToTop() {
 
   const toTop = () => {
     const home = document.getElementById("home");
+    const lenis = getLenis();
+    if (lenis) return lenis.scrollTo(home ?? 0, { duration: 1.4 });
     if (home) home.scrollIntoView({ behavior: "smooth", block: "start" });
     else window.scrollTo({ top: 0, behavior: "smooth" });
   };

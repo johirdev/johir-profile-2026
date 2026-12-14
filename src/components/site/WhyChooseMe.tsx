@@ -69,8 +69,6 @@ export default function WhyChooseMe({
       <div aria-hidden className="pointer-events-none absolute left-1/2 top-24 -z-10 h-[400px] w-[800px] -translate-x-1/2 rounded-full bg-accent/10 blur-[120px]" />
       <div className="shell">
         <SectionHeading
-          index="03"
-          eyebrow="Why choose me"
           title="An engineer who owns the outcome,"
           accent="not just the ticket."
           intro="I start with a stack chosen for your product, move fast with AI under expert review, and finish with software that ships on time — documented and supported."
@@ -113,7 +111,7 @@ export default function WhyChooseMe({
           <Reveal className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border bg-[rgb(var(--line)/0.09)] sm:grid-cols-4">
             {[...stats, { value: "100%", label: "Code reviewed by me" }].slice(0, 4).map((s) => (
               <div key={s.label} className="bg-card p-6 text-center">
-                <p className="text-3xl font-bold tracking-tight sm:text-4xl">{s.value}</p>
+                <p className="text-2xl font-bold tracking-tight sm:text-3xl">{s.value}</p>
                 <p className="mt-1 text-xs text-muted">{s.label}</p>
               </div>
             ))}

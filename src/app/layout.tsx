@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Space_Grotesk } from "next/font/google";
 import { Toaster } from "sonner";
 import "./globals.css";
+import CursorGlow from "@/components/site/CursorGlow";
 import { sharedMetadata } from "@/lib/seo";
 import { THEME_SCRIPT } from "@/lib/theme";
 
@@ -28,9 +29,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         {/* Applies the saved theme before first paint — no flash. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        {/* Lets the hero keep its pieces hidden until the GSAP intro starts (no flash). */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js-intro')" }} />
       </head>
       <body className="min-h-screen" suppressHydrationWarning>
         {children}
+        <CursorGlow />
         <Toaster
           position="bottom-right"
           toastOptions={{

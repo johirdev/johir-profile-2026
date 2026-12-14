@@ -123,9 +123,8 @@ const nextConfig: NextConfig = {
       { source: "/contact", destination: "/#contact", permanent: true },
       { source: "/start-a-project", destination: "/#contact", permanent: true },
       { source: "/qualifications", destination: "/#about", permanent: true },
-      { source: "/projects", destination: "/#work", permanent: false },
-      { source: "/project", destination: "/#work", permanent: true },
-      { source: "/project/:id", destination: "/#work", permanent: true },
+      { source: "/project", destination: "/projects", permanent: true },
+      { source: "/project/:id", destination: "/projects", permanent: true },
       { source: "/blogs", destination: "/blog", permanent: true },
     ];
   },
