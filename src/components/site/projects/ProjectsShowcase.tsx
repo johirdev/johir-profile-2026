@@ -1,17 +1,12 @@
 import type { Project } from "@/content/schema";
-import HorizontalShowcase from "../showcase/HorizontalShowcase";
-import ProjectCard from "./ProjectCard";
+import ProjectsCoverflow from "./ProjectsCoverflow";
 
 const MAX = 8;
 
-/** Home "Selected work": pinned left-to-right project row (see HorizontalShowcase). */
+/** Home "Selected work": 3D glass coverflow slider (see ProjectsCoverflow). */
 export default function ProjectsShowcase({ projects }: { projects: Project[] }) {
-  const categories = new Set(projects.map((p) => p.category)).size;
-  const meta = `${projects.length} projects · ${categories} categories`;
-
   return (
-    <HorizontalShowcase
-      id="work"
+    <ProjectsCoverflow
       words={[
         { text: "Products" },
         { text: "I've" },
@@ -20,18 +15,10 @@ export default function ProjectsShowcase({ projects }: { projects: Project[] }) 
         { text: "and" },
         { text: "shipped.", cls: "text-gradient" },
       ]}
-      meta={meta}
+      meta=""
+      controls={false}
       viewAll={{ href: "/projects", label: "View all projects" }}
-      items={projects.slice(0, MAX).map((p, i) => ({ key: p._id, node: <ProjectCard project={p} index={i} priority={i < 2} /> }))}
-      end={{
-        kicker: meta,
-        title: (
-          <>
-            See every <span className="font-light italic">project</span>
-          </>
-        ),
-        sub: "Filter by category, stack and status.",
-      }}
+      projects={projects.slice(0, MAX)}
     />
   );
 }

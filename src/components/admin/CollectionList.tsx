@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Eye, EyeOff, Loader2, Mail, Pencil, Plus, Search, Star, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, Eye, EyeOff, Loader2, Mail, Pencil, Plus, Search, Star, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { COLLECTIONS, type CollectionDef, type CollectionKey } from "@/content/schema";
@@ -47,6 +47,29 @@ export default function CollectionList({ collection }: { collection: CollectionK
     setRows((rs) => rs?.map((r) => (r._id === row._id ? { ...r, ...body } : r)) ?? rs);
     try {
       await api(`/api/content/${collection}/${row._id}`, { method: "PATCH", body });
+    } catch (e) {
+      toast.error((e as Error).message);
+      load();
+    }
+  };
+
+  // Up/down reordering: renumber the whole list 1…n and save the rows whose number changed.
+  const sortable = !isInbox && def.fields.some((f) => f.name === "order");
+  const canMove = sortable && !q.trim();
+  const move = async (index: number, dir: -1 | 1) => {
+    if (!rows) return;
+    const to = index + dir;
+    if (to < 0 || to >= rows.length) return;
+    const next = [...rows];
+    [next[index], next[to]] = [next[to], next[index]];
+    const changed: Row[] = [];
+    const numbered = next.map((r, i) => {
+      if (Number(r.order) !== i + 1) changed.push({ ...r, order: i + 1 });
+      return { ...r, order: i + 1 };
+    });
+    setRows(numbered);
+    try {
+      await Promise.all(changed.map((r) => api(`/api/content/${collection}/${r._id}`, { method: "PATCH", body: { order: r.order } })));
     } catch (e) {
       toast.error((e as Error).message);
       load();
@@ -100,11 +123,40 @@ export default function CollectionList({ collection }: { collection: CollectionK
         </div>
       ) : (
         <ul className="panel divide-y overflow-hidden">
-          {filtered.map((r) => {
+          {filtered.map((r, i) => {
             const pub = def.publishField ? Boolean(r[def.publishField]) : true;
             const thumb = thumbField ? String(r[thumbField.name] ?? "") : "";
             return (
               <li key={r._id} className={`group flex items-center gap-3 p-3 transition hover:bg-elev/60 sm:p-4 ${!pub ? "opacity-70" : ""}`}>
+                {sortable && (
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    <span className="w-6 text-center font-mono text-sm font-bold text-muted" title="Position on the site">
+                      {canMove ? i + 1 : String(r.order ?? "–")}
+                    </span>
+                    {canMove && (
+                      <div className="flex flex-col">
+                        <button
+                          onClick={() => move(i, -1)}
+                          disabled={i === 0}
+                          aria-label="Move up"
+                          title="Move up"
+                          className="grid h-5 w-6 place-items-center rounded text-soft hover:bg-elev hover:text-fg disabled:opacity-25"
+                        >
+                          <ArrowUp className="h-3.5 w-3.5" />
+                        </button>
+                        <button
+                          onClick={() => move(i, 1)}
+                          disabled={i === filtered.length - 1}
+                          aria-label="Move down"
+                          title="Move down"
+                          className="grid h-5 w-6 place-items-center rounded text-soft hover:bg-elev hover:text-fg disabled:opacity-25"
+                        >
+                          <ArrowDown className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                )}
                 <div className="relative grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-lg border bg-elev">
                   {isInbox ? (
                     <Mail className="h-4 w-4 text-muted" />

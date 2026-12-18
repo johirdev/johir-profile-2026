@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  BookOpen, Bot, Images, Briefcase, Cpu, ExternalLink, FileText, FolderKanban, GraduationCap, HelpCircle, Home, Inbox, KeyRound,
+  BarChart3, BookOpen, Bot, Images, Briefcase, Cpu, ExternalLink, FileText, FolderKanban, GraduationCap, HelpCircle, Home, Inbox, KeyRound,
   LayoutDashboard, LogOut, Map, Menu, MessageSquareQuote, Settings2, ShieldCheck, Sparkles, User, Wrench, X,
 } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -13,7 +13,13 @@ import ThemeToggle from "@/components/ui/ThemeToggle";
 import type { Session } from "@/server/auth";
 
 const NAV: { group: string; items: { href: string; label: string; icon: typeof Home }[] }[] = [
-  { group: "Overview", items: [{ href: "/admin", label: "Dashboard", icon: LayoutDashboard }] },
+  {
+    group: "Overview",
+    items: [
+      { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
+      { href: "/admin/analytics", label: "Analytics", icon: BarChart3 },
+    ],
+  },
   {
     group: "Profile",
     items: [

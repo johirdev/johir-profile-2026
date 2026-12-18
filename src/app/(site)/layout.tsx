@@ -1,6 +1,7 @@
 import BackToTop from "@/components/site/BackToTop";
 import Footer from "@/components/site/Footer";
 import Navbar from "@/components/site/Navbar";
+import PageViewTracker from "@/components/site/PageViewTracker";
 import SmoothScroll from "@/components/site/SmoothScroll";
 import { homeGraph, jsonLd } from "@/lib/seo";
 import { getSetting } from "@/server/repo";
@@ -18,6 +19,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <Footer site={site} />
       <BackToTop />
       <SmoothScroll />
+      <PageViewTracker />
     </>
   );
 }

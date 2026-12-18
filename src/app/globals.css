@@ -444,3 +444,100 @@
     visibility: visible;
   }
 }
+
+/* ─────────────────────────────────────────────────────────────
+   Home project coverflow (ProjectsCoverflow). --cw is the card
+   width; GSAP sets every card's 3D transform.
+   ───────────────────────────────────────────────────────────── */
+.coverflow {
+  --cw: min(86vw, 560px);
+  --ch: 0.52; /* card height ÷ width — matches the ~2:1 project screenshots */
+  height: calc(var(--cw) * var(--ch) + 300px);
+  perspective: 1500px;
+  perspective-origin: 50% 40%;
+}
+/* md and up: three cards across (centre + one each side). */
+@media (min-width: 768px) {
+  .coverflow { --cw: min(29vw, 580px); }
+}
+.coverflow > div { transform-style: preserve-3d; }
+.coverflow-card {
+  width: var(--cw);
+  margin-left: calc(var(--cw) / -2);
+  transform-style: preserve-3d;
+}
+/* Mirror on the "floor" (Chromium/Safari; others simply skip it). */
+/* Glass card: frosted body, gradient hairline edge, deep shadow. */
+.cf-face {
+  isolation: isolate;
+  background:
+    radial-gradient(120% 70% at 0% 0%, color-mix(in srgb, var(--card-accent) 14%, transparent), transparent 60%),
+    linear-gradient(165deg, rgb(var(--card) / 0.85), rgb(var(--card) / 0.6));
+  backdrop-filter: blur(18px);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
+  -webkit-box-reflect: below 8px linear-gradient(transparent 86%, rgb(255 255 255 / 0.16));
+}
+.cf-face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(150deg, rgb(255 255 255 / 0.35), rgb(var(--line) / 0.06) 35%, rgb(var(--line) / 0.04) 65%, var(--card-accent));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+.cf-media {
+  aspect-ratio: 1 / var(--ch);
+}
+[data-theme="light"] .cf-face {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9);
+}
+/* Glossy diagonal shine that sweeps across on hover. */
+.cf-shine {
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.22) 48%, rgb(255 255 255 / 0.05) 55%, transparent 65%);
+  transform: translateX(-130%);
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  .cf-face:hover .cf-shine { transform: translateX(130%); }
+}
+
+/* Project details: glass frame around screenshots, glowing in the project's colour. */
+.pd-hero {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(165deg, rgb(var(--card) / 0.75), rgb(var(--card) / 0.45));
+  backdrop-filter: blur(18px);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
+}
+.pd-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(150deg, rgb(255 255 255 / 0.35), rgb(var(--line) / 0.06) 35%, rgb(var(--line) / 0.04) 65%, var(--card-accent, rgb(var(--accent))));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+[data-theme="light"] .pd-hero {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9);
+}
+
+/* Admin analytics chart series (validated default palette, slots 1–2). */
+:root,
+[data-theme="light"] {
+  --series-1: #257de0;
+  --series-2: #f47230;
+}
+[data-theme="dark"] {
+  --series-1: #338ced;
+  --series-2: #e76624;
+}

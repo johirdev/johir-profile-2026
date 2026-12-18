@@ -18,7 +18,7 @@ import { getSetting, listPublic } from "@/server/repo";
 export const revalidate = 300;
 
 export default async function HomePage() {
-  const [site, hero, about, experiences, education, journey, stack, tools, services, reasons, projects, resumes, reviews, blogs, faqs] =
+  const [site, hero, about, experiences, education, journey, stack, projects, tools, services, reasons, resumes, reviews, blogs, faqs] =
     await Promise.all([
       getSetting("site"),
       getSetting("hero"),
@@ -27,10 +27,10 @@ export default async function HomePage() {
       listPublic<Education>("education"),
       listPublic<Milestone>("journey"),
       listPublic<StackGroup>("stack"),
+      listPublic<Project>("projects"),
       listPublic<AiTool>("aitools"),
       listPublic<Service>("services"),
       listPublic<Reason>("reasons"),
-      listPublic<Project>("projects"),
       listPublic<Resume>("resumes"),
       listPublic<Review>("reviews", 40),
       listPublic<BlogPost>("blogs", 20),
@@ -45,10 +45,10 @@ export default async function HomePage() {
     <>
       <Hero hero={hero} site={site} resumeUrl={resume?.file} />
       <AboutSection about={about} experiences={experiences} education={education} journey={journey} />
+      <ProjectsShowcase projects={projects} />
+
       <StackPipeline stack={stack} tools={tools} services={services} />
       <WhyChooseMe reasons={reasons} stack={stack} tools={tools} services={services} stats={hero.stats} />
-
-      <ProjectsShowcase projects={projects} />
 
       <ResumeSection resume={resume} experiences={experiences} />
 
